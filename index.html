@@ -1,0 +1,131 @@
+DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionário Trolagem</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      background-color: #f0f0f0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .pergunta {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+    .sim { background-color: #4CAF50; color: white; }
+    .nao { background-color: #f44336; color: white; }
+    .reset { background-color: #2196F3; color: white; margin-top: 20px; }
+    .contador { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Questionário Trolagem</h1>
+
+  <div id="questionario"></div>
+  <div class="contador" id="contador">Você tem 3 Não restantes e 1 Sim restante</div>
+
+  <button class="reset" id="resetBtn">Resetar</button>
+
+  <script>
+    const perguntas = [
+      "Você da o cu?",
+      "Você gosta de pika?",
+      "Você gosta do Léo como amigo/outra coisa?",
+      "Você se veste de femboy guloso todo dia?"
+    ];
+
+    let naoRestante = 3;
+    let simRestante = 1;
+
+    const questionarioDiv = document.getElementById("questionario");
+    const contadorDiv = document.getElementById("contador");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function atualizarContador() {
+      contadorDiv.textContent = `Você tem ${naoRestante} Não restantes e ${simRestante} Sim restante`;
+    }
+
+    function criarPergunta(perguntaTexto, index) {
+      const div = document.createElement("div");
+      div.className = "pergunta";
+      div.id = `pergunta-${index}`;
+
+      const p = document.createElement("p");
+      p.textContent = perguntaTexto;
+
+      const btnSim = document.createElement("button");
+      btnSim.textContent = "Sim";
+      btnSim.className = "sim";
+      btnSim.onclick = () => {
+        if (simRestante > 0) {
+          alert(`Você respondeu SIM para: "${perguntaTexto}"`);
+          simRestante--;
+          btnSim.disabled = true;
+          btnNao.disabled = true;
+          atualizarContador();
+        } else {
+          alert("Você já usou seu SIM restante!");
+        }
+      };
+
+      const btnNao = document.createElement("button");
+      btnNao.textContent = "Não";
+      btnNao.className = "nao";
+      btnNao.onclick = () => {
+        if (naoRestante > 0) {
+          alert(`Você respondeu NÃO para: "${perguntaTexto}"`);
+          naoRestante--;
+          btnSim.disabled = true;
+          btnNao.disabled = true;
+          atualizarContador();
+        } else {
+          alert("Você já usou todos os NÃO restantes!");
+        }
+      };
+
+      div.appendChild(p);
+      div.appendChild(btnSim);
+      div.appendChild(btnNao);
+
+      questionarioDiv.appendChild(div);
+    }
+
+    function inicializarQuestionario() {
+      questionarioDiv.innerHTML = ""; // Limpa perguntas
+      naoRestante = 3;
+      simRestante = 1;
+      perguntas.forEach((pergunta, index) => criarPergunta(pergunta, index));
+      atualizarContador();
+    }
+
+    resetBtn.addEventListener("click", () => {
+      inicializarQuestionario();
+    });
+
+    // Inicializa na primeira vez
+    inicializarQuestionario();
+  </script>
+
+</body>
+</html>
